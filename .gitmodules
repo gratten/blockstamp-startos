@@ -1,3 +1,6 @@
 [submodule "hello-world"]
 	path = hello-world
 	url = https://github.com/Start9Labs/hello-world
+[submodule "blockstamp"]
+	path = blockstamp
+	url = https://github.com/gratten/blockstamp
