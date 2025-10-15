@@ -1,0 +1,3 @@
+[submodule "blockstamp"]
+	path = blockstamp
+	url = https://github.com/gratten/blockstamp

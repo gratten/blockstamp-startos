@@ -7,11 +7,11 @@ const architectures =
   BUILD === 'x86_64' || BUILD === 'aarch64' ? [BUILD] : ['x86_64', 'aarch64']
 
 export const manifest = setupManifest({
-  id: 'hello-world',
-  title: 'Hello World',
+  id: 'blockstamp',
+  title: 'blockstamp',
   license: 'MIT',
   wrapperRepo: 'https://github.com/Start9Labs/hello-world-wrapper',
-  upstreamRepo: 'https://github.com/Start9Labs/hello-world',
+  upstreamRepo: 'https://github.com/gratten/blockstamp',
   supportSite: 'https://docs.start9.com/',
   marketingSite: 'https://start9.com/',
   donationUrl: 'https://donate.start9.com/',
@@ -23,8 +23,8 @@ export const manifest = setupManifest({
   },
   volumes: ['main'],
   images: {
-    'hello-world': {
-      source: { dockerTag: 'start9/hello-world' },
+    'blockstamp': {
+      source: { dockerBuild: {dockerfile: 'Dockerfile', workdir: './'} },
       arch: architectures,
     } as SDKImageInputSpec,
   },
@@ -32,12 +32,21 @@ export const manifest = setupManifest({
     arch: architectures,
   },
   alerts: {
-    install: 'Optional alert to display before installing the service',
+    install: null,
     update: null,
     uninstall: null,
     restore: null,
     start: null,
     stop: null,
   },
-  dependencies: {},
+   dependencies: {
+    bitcoind: {
+      description: 'Used to subscribe to new block events.',
+      optional: true,
+      metadata: {
+        title: 'A Bitcoin Full Node',
+        icon: 'https://bitcoin.org/img/icons/opengraph.png',
+      },
+    },
+  },
 })

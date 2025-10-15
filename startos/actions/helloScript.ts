@@ -29,9 +29,9 @@ export const helloScript = sdk.Action.withoutInput(
     // we use a script here for example purposes only. Printing to the logs can also be done with `console.log(NAME)`
     await sdk.SubContainer.withTemp(
       effects,
-      { imageId: 'hello-world' },
+      { imageId: 'blockstamp' },
       sdk.Mounts.of().mountAssets({ subpath: null, mountpoint }),
-      'hello-world-script',
+      'blockstamp-script',
       async (subc) =>
         subc.exec(['sh', `${mountpoint}/sayHello.sh`], {
           env: { NAME },
